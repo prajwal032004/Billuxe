@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { CURRENCIES } from "../src/lib/currency.ts";
+import { amountWords, calcDoc, checkGstin, numberWords, r2 } from "../src/lib/calc.ts";
+const biz = { state: "Maharashtra", taxRegime: "gst" } as any;
+const line = (o: any) => ({ id: "1", name: "", desc: "", hsn: "", unit: "", qty: 1, rate: 100, disc: 0, tax: 18, ...o });
+const doc = (o: any) => ({ lines: [line({})], discount: { type: "percent", value: 0 }, shipping: 0, roundOff: false, taxMode: "exclusive", supply: "auto", placeOfSupply: "", client: { state: "Maharashtra" }, ...o }) as any;
+test("rounding", () => { assert.equal(r2(1.005), 1.01); assert.equal(r2(-1.005), -1.01); assert.equal(r2(NaN), 0); });
+test("intra-state splits CGST/SGST", () => { const c = calcDoc(doc({}), biz); assert.deepEqual([c.cgst, c.sgst, c.igst, c.total], [9, 9, 0, 118]); });
+test("inter-state uses IGST", () => { const c = calcDoc(doc({ client: { state: "Karnataka" } }), biz); assert.deepEqual([c.cgst, c.igst, c.total], [0, 18, 118]); });
+test("place of supply beats client state", () => { assert.equal(calcDoc(doc({ client: { state: "Karnataka" }, placeOfSupply: "Maharashtra" }), biz).split, "intra"); });
+test("inclusive tax backs out", () => { const c = calcDoc(doc({ taxMode: "inclusive", lines: [line({ rate: 118 })] }), biz); assert.deepEqual([c.taxable, c.tax, c.total], [100, 18, 118]); });
+test("discount is spread exactly and taxed after", () => {
+  const c = calcDoc(doc({ lines: [line({ rate: 33.33 }), line({ rate: 33.33, tax: 5 }), line({ rate: 33.34, tax: 0 }), line({ rate: 0 })], discount: { type: "flat", value: 10 } }), biz);
+  assert.equal(c.taxable, 90); assert.equal(r2(c.byRate.reduce((a, b) => a + b.taxable, 0)), 90); assert.equal(c.total, r2(c.taxable + c.tax));
+});
+test("discount never exceeds the subtotal", () => { assert.equal(calcDoc(doc({ discount: { type: "flat", value: 5000 } }), biz).total, 0); });
+test("round off", () => { const c = calcDoc(doc({ lines: [line({ rate: 99.99 })], roundOff: true }), biz); assert.equal(c.total, 118); assert.equal(c.roundOff, r2(118 - c.taxable - c.tax)); });
+test("words", () => { assert.equal(numberWords(12345678, true), "One Crore Twenty Three Lakh Forty Five Thousand Six Hundred Seventy Eight"); assert.equal(numberWords(1000000, false), "One Million"); assert.equal(amountWords(118.5, "INR"), "Rupees One Hundred Eighteen and Fifty Paise Only"); });
+test("gstin checksum", () => { assert.deepEqual(checkGstin("27AAPFU0939F1ZV"), { ok: true, state: "Maharashtra", pan: "AAPFU0939F" }); assert.equal(checkGstin("27AAPFU0939F1ZX").ok, false); });
+test("currencies without paise round to whole units", () => { const c = calcDoc({ ...doc({ lines: [line({ qty: 3, rate: 33.4, tax: 10 })] }), currency: "JPY" }, biz); assert.equal(c.total, 110); assert.equal(amountWords(110, "JPY"), "Japanese Yen One Hundred Ten Only"); });
+test("three-decimal currencies keep the third", () => { const c = calcDoc({ ...doc({ lines: [line({ qty: 1, rate: 10.125, tax: 0 })] }), currency: "KWD" }, biz); assert.equal(c.total, 10.125); assert.equal(amountWords(10.125, "KWD"), "Kuwaiti Dinars Ten and One Hundred Twenty Five Fils Only"); });
+test("every currency is one Intl can format, and INR leads", () => { assert.equal(CURRENCIES[0].code, "INR"); assert.equal(new Set(CURRENCIES.map((c) => c.code)).size, CURRENCIES.length); for (const c of CURRENCIES) assert.ok(new Intl.NumberFormat("en", { style: "currency", currency: c.code }).format(1)); });

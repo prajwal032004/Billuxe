@@ -1,0 +1,3 @@
+import puppeteer from "puppeteer-core"; import fs from "fs";
+const [, , out, h, ...f] = process.argv, b = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true }), p = await b.newPage(); await p.setViewport({ width: 1600, height: 100 });
+await p.setContent(`<body style="margin:0;background:#555;display:flex;flex-wrap:wrap;gap:8px">${f.map((x) => `<img style="height:${h}px" src="data:image/png;base64,${fs.readFileSync(x).toString("base64")}">`).join("")}`); await new Promise((r) => setTimeout(r, 400)); await p.screenshot({ path: out, fullPage: true }); await b.close();

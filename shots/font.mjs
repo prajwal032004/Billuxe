@@ -1,0 +1,5 @@
+import puppeteer from "puppeteer-core";
+const b = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true }), g = await b.newPage(); await g.setViewport({ width: 1300, height: 900 });
+await g.goto("http://localhost:3000/templates", { waitUntil: "load" });
+await new Promise((r) => setTimeout(r, 3000)); await g.evaluate(async () => { const F = [["Playfair Display", 400, 1], ["Playfair Display", 400, 0.9], ["Bodoni Moda", 400, 0.9], ["Instrument Serif", 400, 1.08], ["DM Serif Display", 400, 1], ["Cormorant Garamond", 500, 1.12]]; document.body.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px;background:#000;color:#fff">${F.map(([f, w, k]) => `<div><div style="font:12px Inter;color:#888">${f} ${k}</div><div style="font:${w} ${66 * k}px/1.08 '${f}';font-optical-sizing:auto;letter-spacing:-.015em">A <i>higher standard</i><br>in business finance</div></div>`).join("")}</div>`; await document.fonts.ready; await new Promise((r) => setTimeout(r, 1500)); });
+await g.screenshot({ path: "shots/font.png" }); await b.close();

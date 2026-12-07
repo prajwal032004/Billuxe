@@ -1,0 +1,10 @@
+import { CATS, type TemplateDef } from "@/engine/base";
+import { one } from "./one";
+import { two } from "./two";
+import { three } from "./three";
+import { four } from "./four";
+import { five } from "./five";
+import { six } from "./six";
+import { seven } from "./seven";
+export const TEMPLATES: TemplateDef[] = [...one, ...two, ...three, ...four, ...five, ...six, ...seven].sort((a, b) => CATS.indexOf(a.cat) - CATS.indexOf(b.cat));
+export const REG = new Map(TEMPLATES.map((t) => [t.id, t]));

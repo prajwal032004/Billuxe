@@ -1,0 +1,2 @@
+A=enso,pebble,stairwell,compass,skyline,contour,keystone,docket,sapphire,marble; B=champagne,pearl,terrazzo,origami,mixtape,matinee,orbit,chatline,dial,frost; C=halftone,eclipse,barricade,weimar,sticky,polaroid,coffee-break,washi,wisteria,moonrise; D=chantilly,quill,gambit,whorl,moire,woodcut,challan,passbook,mandi,register
+for k in ${3:-A B C D}; do node shots/t.mjs "ids=${!k}$1" n$k$2 0.46; done
