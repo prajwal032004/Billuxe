@@ -73,9 +73,9 @@ async function captureTemplates(browser) {
 
 const ORIGIN = "http://billcraft.invalid";
 
-async function renderOg(browser, html, outPath) {
+async function renderShot(browser, html, outPath, width, height) {
   const page = await browser.newPage();
-  await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 2 });
+  await page.setViewport({ width, height, deviceScaleFactor: 2 });
   await page.setRequestInterception(true);
   page.on("request", async (req) => {
     const url = req.url();
@@ -96,12 +96,14 @@ async function renderOg(browser, html, outPath) {
   await page.close();
   await mkdir(path.dirname(outPath), { recursive: true });
   await sharp(raw)
-    .resize(1200, 630, { kernel: sharp.kernel.lanczos3 })
+    .resize(width, height, { kernel: sharp.kernel.lanczos3 })
     .png({ compressionLevel: 9, adaptiveFiltering: true })
     .toFile(outPath);
   const { size } = await readFile(outPath).then((b) => ({ size: b.length }));
   console.log(`wrote ${outPath} (${(size / 1024).toFixed(1)} KB)`);
 }
+
+const renderOg = (browser, html, outPath) => renderShot(browser, html, outPath, 1200, 630);
 
 const BASE_CSS = `
   ${FONTS_CSS}
@@ -456,6 +458,104 @@ function studioHtml() {
   </body></html>`;
 }
 
+function bannerHtml(shots) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    ${BASE_CSS}
+    html, body { width: 1280px; height: 440px; }
+    .canvas {
+      position: relative; width: 1280px; height: 440px;
+      background: #08080a; overflow: hidden;
+      border-radius: 16px; border: 1px solid #2e3038;
+    }
+    .glow-r {
+      position: absolute; right: 20px; top: -110px; width: 640px; height: 640px;
+      background: radial-gradient(closest-side, rgba(205, 179, 119, 0.22), rgba(174, 147, 87, 0.07) 52%, transparent 78%);
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 72% 85% at 72% 48%, #000 10%, transparent 80%);
+    }
+    .left {
+      position: relative; z-index: 10;
+      width: 680px; height: 440px;
+      padding: 38px 0 36px 52px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-row { display: flex; align-items: center; gap: 14px; }
+    .tag {
+      padding: 4px 11px; border-radius: 9999px;
+      background: rgba(204, 145, 102, 0.12); border: 1px solid rgba(204, 145, 102, 0.32);
+      font-size: 12px; font-weight: 500; color: #e2b48f;
+    }
+    .title { font-size: 54px; line-height: 1.04; color: #ffffff; margin-top: 10px; }
+    .sub { font-size: 16.5px; line-height: 1.48; color: #acafb9; margin-top: 12px; max-width: 565px; }
+    .chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 9999px;
+      background: rgba(18, 19, 23, 0.92); border: 1px solid #2e3038;
+      font-size: 12px; font-weight: 500; color: #c7c9d1; white-space: nowrap;
+    }
+    .stage { position: absolute; right: 0; top: 0; width: 610px; height: 440px; pointer-events: none; }
+    .sheet {
+      position: absolute; width: 236px; aspect-ratio: 210 / 297;
+      border-radius: 6px; overflow: hidden;
+      box-shadow: 0 26px 64px rgba(0,0,0,0.82), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .sheet img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
+    .b1 { left: 26px; top: 72px; transform: rotate(-10deg) scale(0.86); opacity: 0.72; filter: brightness(0.85); }
+    .b2 { right: 2px; top: 82px; transform: rotate(10deg) scale(0.84); opacity: 0.76; filter: brightness(0.85); }
+    .b3 { left: 292px; top: 44px; transform: rotate(5deg) scale(0.92); opacity: 0.92; }
+    .b4 {
+      left: 136px; top: 28px; width: 254px; z-index: 4; transform: rotate(-2deg);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.9), 0 0 0 1px rgba(214,187,123,0.58);
+    }
+    .vignette {
+      position: absolute; inset: 0; z-index: 6;
+      background: linear-gradient(to top, #08080a 4%, rgba(8,8,10,0.4) 24%, transparent 48%),
+                  linear-gradient(to right, #08080a 0%, transparent 18%);
+    }
+  </style></head><body>
+    <div class="canvas">
+      <div class="glow-r"></div>
+      <div class="grid-bg"></div>
+      <div class="stage">
+        <div class="sheet b1"><img src="${shots.annual}" /></div>
+        <div class="sheet b2"><img src="${shots.blockhouse}" /></div>
+        <div class="sheet b3"><img src="${shots.jharokha}" /></div>
+        <div class="sheet b4"><img src="${shots.noir}" /></div>
+        <div class="vignette"></div>
+      </div>
+      <div class="left">
+        <div class="top-row">
+          <div class="mark-row">
+            <div class="mark-box" style="width:30px;height:30px;">${MARK_SVG}</div>
+            <span class="brand" style="font-size:24px;">Billuxe</span>
+          </div>
+          <span class="tag">Local-first invoice studio</span>
+        </div>
+        <div>
+          <div class="eyebrow" style="font-size:13px;">60 templates · 7 document types · 153 currencies</div>
+          <h1 class="display title">A <em class="gold-em">beautiful way</em> to get paid</h1>
+          <p class="sub">Design and send invoices, quotations, estimates, proposals, receipts, purchase orders and credit notes — with live GST and print-ready PDFs in your browser.</p>
+        </div>
+        <div>
+          <div class="gilded-line"></div>
+          <div class="chips">
+            <span class="chip"><i class="dot"></i>60 editable designs</span>
+            <span class="chip"><i class="dot"></i>CGST · SGST · IGST</span>
+            <span class="chip"><i class="dot"></i>Visual Template Studio</span>
+            <span class="chip"><i class="dot"></i>Zero cloud · Offline PWA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body></html>`;
+}
+
 let server;
 let browser;
 try {
@@ -465,6 +565,7 @@ try {
   await renderOg(browser, homeHtml(shots), "src/app/opengraph-image.png");
   await renderOg(browser, templatesHtml(shots), "src/app/templates/opengraph-image.png");
   await renderOg(browser, studioHtml(), "src/app/app/opengraph-image.png");
+  await renderShot(browser, bannerHtml(shots), ".github/banner.png", 1280, 440);
 
   await writeFile("src/app/opengraph-image.alt.txt", "Billuxe, the invoice studio — A beautiful way to get paid. Invoices, quotes, receipts and GST in your browser.");
   await writeFile("src/app/templates/opengraph-image.alt.txt", "Sixty editable invoice and business document templates in Billuxe — minimalist, corporate, luxury, creative and GST.");
