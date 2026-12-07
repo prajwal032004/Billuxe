@@ -1,7 +1,0 @@
-exec(open("shots/p1.py",encoding="utf-8").read().split('p="src/components/story.tsx"')[0])
-sub("src/components/editor.tsx",[("import { ChevronDown, Copy,","import { ChevronDown, Copy, Download,"),('import { decimals } from "@/lib/currency";','import { decimals, limitOf } from "@/lib/currency";'),('import { cx, money, uid } from "@/lib/format";','import { cx, money, mostQty, mostRate, overLine, uid } from "@/lib/format";\nimport { DownloadDialog } from "./download";'),('[selected, setSelected] = useState<string>(),','[selected, setSelected] = useState<string>(), [save, setSave] = useState(false),')])
-sub("src/components/forms.tsx",[('import { decimals } from "@/lib/currency";','import { decimals, limitOf } from "@/lib/currency";')])
-sub("src/components/pages.tsx",[('import { addDays, addMonths, csv,','import { limitOf } from "@/lib/currency";\nimport { addDays, addMonths, csv,')])
-s=open("src/components/workspace.tsx",encoding="utf-8").read(); import re
-s=re.sub(r'import \{([^}]*\bmoney\b[^}]*)\} from "@/lib/format";',lambda m:'import {'+m[1].rstrip()+', mostQty, mostRate } from "@/lib/format";',s,1); open("src/components/workspace.tsx","w",encoding="utf-8",newline="\n").write(s)
-s=open("src/components/lists.tsx",encoding="utf-8").read(); s=s.replace('  const pick = rows.filter((r) => sel.has','  const [save, setSave] = useState<Doc[] | null>(null);\n  const pick = rows.filter((r) => sel.has',1); open("src/components/lists.tsx","w",encoding="utf-8",newline="\n").write(s)

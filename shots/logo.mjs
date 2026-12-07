@@ -1,8 +1,0 @@
-import puppeteer from "puppeteer-core"; import fs from "fs";
-const b = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true }), g = await b.newPage(), s = fs.readFileSync("src/app/icon.svg", "utf8");
-await g.setViewport({ width: 700, height: 260 }); await g.setContent(`<body style="background:#08080a;display:flex;gap:30px;align-items:center;padding:20px">${[200, 64, 32, 24, 16].map((n) => `<span style="width:${n}px;height:${n}px;display:block">${s}</span>`).join("")}<span style="width:32px;background:#fff">${s}</span>`); await g.screenshot({ path: "shots/logo.png" });
-// jitter: the preview's width must hold still at every window height
-await g.evaluateOnNewDocument(() => localStorage.setItem("bc-noted", "1"));
-await g.setViewport({ width: 1290, height: 760 }); await g.goto("http://localhost:3000/app/quotations/new?type=estimate", { waitUntil: "load" }); await new Promise((r) => setTimeout(r, 3500));
-let bad = 0; for (let W = 1280; W <= 1500; W += 55) for (let h = 600; h <= 1000; h += 20) { await g.setViewport({ width: W, height: h }); await new Promise((r) => setTimeout(r, 60)); const n = await g.evaluate(async () => { const s = new Set(), e = document.querySelector(".bc").parentElement; for (let i = 0; i < 10; i++) { await new Promise(requestAnimationFrame); s.add(e.style.transform); } return s.size; }); if (n > 1) { bad++; console.log("moves", W, h, n); } }
-console.log("jitter cases", bad); await g.setViewport({ width: 1290, height: 760 }); await new Promise((r) => setTimeout(r, 400)); await g.screenshot({ path: "shots/ed.png" }); await b.close();

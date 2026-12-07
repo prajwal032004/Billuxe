@@ -6,7 +6,7 @@ import "./globals.css";
 
 const about = "Design and send invoices, quotes, receipts and purchase orders. Sixty editable templates, GST worked out as you type, and print-ready PDFs.";
 // Link previews need an absolute address. Set NEXT_PUBLIC_SITE_URL when you deploy.
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://billuxe-website.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(site), title: { default: "Billuxe, the invoice studio", template: "%s | Billuxe" }, description: about, applicationName: "Billuxe",
