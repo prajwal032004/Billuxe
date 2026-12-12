@@ -27,8 +27,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-edge bg-obsidian"><div className={cx(WRAP, "flex h-16 items-center justify-between gap-4")}>
       <Link href="/" className="flex items-center gap-2.5"><Mark className="size-7" /><Brand /></Link>
-      <nav aria-label="Site" className="hidden items-center lg:flex"><Menu v="quiet" label="Documents" trigger="Documents" items={DOCS} /><Menu v="quiet" label="Studio" trigger="Studio" items={STUDIO} />{LINKS.map((l) => <LinkBtn key={l.href} v="quiet" href={l.href}>{l.label}</LinkBtn>)}</nav>
-      <div className="flex items-center gap-1 sm:gap-2"><LinkBtn v="quiet" href="/app/documents" className="max-sm:hidden !text-white">Saved work</LinkBtn><LinkBtn href="/app/dashboard">Open studio</LinkBtn><span className="lg:hidden"><Menu v="quiet" label="Menu" trigger="Menu" items={[...LINKS, { label: "Saved work", href: "/app/documents", sep: true }, ...DOCS.slice(0, 1).map((d) => ({ ...d, label: "New invoice" }))]} /></span></div>
+      <nav aria-label="Site" className="hidden items-center lg:flex lg:max-xl:[&_.btn]:px-2"><Menu v="quiet" label="Documents" trigger="Documents" items={DOCS} /><Menu v="quiet" label="Studio" trigger="Studio" items={STUDIO} />{LINKS.map((l) => <LinkBtn key={l.href} v="quiet" href={l.href}>{l.label}</LinkBtn>)}</nav>
+      <div className="flex items-center gap-1 sm:gap-2 max-[360px]:[&_.btn]:px-2"><LinkBtn v="quiet" href="/app/documents" className="max-sm:hidden !text-white">Saved work</LinkBtn><LinkBtn href="/app/dashboard">Open studio</LinkBtn><span className="lg:hidden"><Menu v="quiet" label="Menu" trigger="Menu" items={[...LINKS, { label: "Saved work", href: "/app/documents", sep: true }, ...DOCS.slice(0, 1).map((d) => ({ ...d, label: "New invoice" }))]} /></span></div>
     </div></header>
   );
 }
