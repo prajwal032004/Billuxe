@@ -81,7 +81,7 @@ Create and convert documents without re-typing a single line:
 ├── public/
 │   ├── fonts/                # Self-hosted @fontsource woff2 fonts + fonts.css
 │   ├── icons/                # Generated PWA icons (192, 512, maskable)
-│   ├── more/                 # Companion tool previews
+│   ├── more/                 # Companion tool previews & favicons
 │   └── sw.js                 # Offline service worker
 ├── scripts/
 │   ├── dotfont.mjs           # Generates Billuxe Dot Font Studio project
@@ -136,6 +136,18 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 When deploying (e.g., on Vercel):
 - Set `NEXT_PUBLIC_SITE_URL` if using a custom domain so Open Graph metadata resolves to your canonical URL (defaults to `VERCEL_PROJECT_PRODUCTION_URL`, then `https://billuxe-website.vercel.app`).
 - For server-side `/api/pdf` rendering on Linux hosts, set `CHROME_PATH` to your Chromium binary (and `CHROME_NO_SANDBOX=1` if required by the container). Otherwise, Billuxe automatically falls back to client-side PDF generation in the browser.
+
+---
+
+## More Free Tools
+
+| | Tool | What it does |
+| :---: | --- | --- |
+| <img src="public/more/fontstudio.svg" width="24" height="24" alt="" /> | [**Font Studio**](https://fontstudio-website.vercel.app/) | Turn your handwriting into a real font |
+| <img src="public/more/postcraft.svg" width="24" height="24" alt="" /> | [**Postcraft**](https://postcraft-plum.vercel.app/) | Compose and send polished HTML email |
+| <img src="public/more/utilio.svg" width="24" height="24" alt="" /> | [**Utlio**](https://utilio-six.vercel.app/) | 1,500+ private tools for PDFs, images and text |
+| <img src="public/more/crawlora.svg" width="24" height="24" alt="" /> | [**Crawlora**](https://crawlora-website.vercel.app/) | Audit a website for SEO, speed and accessibility |
+| <img src="public/more/compress.svg" width="24" height="24" alt="" /> | [**Compress Studio**](https://compress-studio-pi.vercel.app/about) | Compress images and videos in your browser |
 
 ---
 

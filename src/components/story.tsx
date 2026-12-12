@@ -189,15 +189,22 @@ export const TOOLS = [
   { k: "postcraft", name: "Postcraft", href: "https://postcraft-plum.vercel.app", what: "Composes polished email. Start from 14 templates, preview it live and send from your own Gmail, Outlook or SMTP account.", use: "Attach the invoice PDF and send it in style." },
   { k: "utilio", name: "Utlio", href: "https://utilio-six.vercel.app/", what: "Over 1,500 everyday tools for PDFs, images, text and conversions. Files are processed in your browser, not uploaded.", use: "Merge an invoice with its contract, or cut out your logo." },
   { k: "crawlora", name: "Crawlora", href: "https://crawlora-website.vercel.app/", what: "Audits a website for SEO, speed and accessibility. It runs 120+ checks on up to 50 pages and hands you the fixes.", use: "Tidy up the site your invoices point to." },
+  { k: "compress", name: "Compress Studio", href: "https://compress-studio-pi.vercel.app/about", what: "Shrinks photos and videos in your browser. Handles JPG, PNG, WebP, AVIF, MP4 and MOV with no upload and no watermark.", use: "Slim down a heavy logo or the photos you send with a bill." },
 ];
+/** Each site's own favicon, kept here so the page asks nothing of other servers. */
+export function ToolIcon({ k, className }: { k: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- a small SVG, nothing to optimise
+  return <img src={`/more/${k}.svg`} alt="" width={36} height={36} loading="lazy" className={cx("shrink-0", className)} />;
+}
 export function Tools() {
   return (
     <section id="tools" data-tools className="scroll-mt-16 border-t border-edge lg:snap-start"><div className={cx(WRAP, SCREEN, GAP, "lg:flex lg:flex-col lg:justify-center")}>
-      <Head eyebrow="Also free" title={<>More from the <em>same workbench</em></>} side>Four more free tools that sit well beside Billuxe.</Head>
-      <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{TOOLS.map((t) => <li key={t.k} data-tool><a href={t.href} target="_blank" rel="noopener" className="group block">
+      <Head eyebrow="Also free" title={<>More from the <em>same workbench</em></>} side>Five more free tools that sit well beside Billuxe.</Head>
+      <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-6 lg:grid-cols-5">{TOOLS.map((t, i) => <li key={t.k} data-tool className={cx(i < 2 ? "sm:col-span-3" : "sm:col-span-2", "lg:col-span-1")}><a href={t.href} target="_blank" rel="noopener" className="group block">
         {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
-        <span className="block aspect-[16/11] overflow-hidden rounded-[6px] border border-slate transition-colors group-hover:border-steel lg:aspect-auto lg:h-[min(30vh,280px)]"><img src={`/more/${t.k}.webp`} alt={`${t.name} home page`} width={728} height={845} loading="lazy" className="w-full transition-transform duration-[1400ms] ease-out group-hover:-translate-y-[22%] group-focus-visible:-translate-y-[22%]" /></span>
-        <span className="mt-5 flex items-center justify-between"><span className="font-display text-[30px] leading-tight text-white">{t.name}</span><ArrowUpRight className="size-5 text-steel transition-[transform,color] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" strokeWidth={1.4} /></span>
+        <span className="block aspect-[16/11] overflow-hidden rounded-[6px] border border-slate transition-colors group-hover:border-steel lg:aspect-[10/9] lg:max-h-[30vh]"><img src={`/more/${t.k}.webp`} alt={`${t.name} home page`} width={728} height={845} loading="lazy" className="w-full transition-transform duration-[1400ms] ease-out group-hover:-translate-y-[22%] group-focus-visible:-translate-y-[22%]" /></span>
+        <span className="mt-5 flex items-center justify-between"><ToolIcon k={t.k} className="size-9" /><ArrowUpRight className="size-5 text-steel transition-[transform,color] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" strokeWidth={1.4} /></span>
+        <span className="mt-3 block font-display text-[30px] leading-tight text-white sm:text-[28px] lg:text-[clamp(22px,2vw,28px)]">{t.name}</span>
         <span className="mt-2 block text-silver">{t.what}</span><span className="mt-3 block border-t border-slate pt-3 text-[13px] text-copper">{t.use}</span></a></li>)}</ul>
     </div></section>
   );

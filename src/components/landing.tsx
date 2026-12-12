@@ -17,7 +17,7 @@ import { GoldArea } from "./charts";
 import { Gallery, Preview } from "./design";
 import { DownloadDialog } from "./download";
 import { Brand, Mark } from "./shell";
-import { Arithmetic, Customise, Documents, Finale, FIRST, Tools, TOOLS, useStory, Wall, Words, WRAP, Yours, type Draft, type Step } from "./story";
+import { Arithmetic, Customise, Documents, Finale, FIRST, ToolIcon, Tools, TOOLS, useStory, Wall, Words, WRAP, Yours, type Draft, type Step } from "./story";
 import { Btn, LinkBtn, Menu, Modal, Select, Status, Tile } from "./ui";
 
 const DOCS = (Object.keys(DOC) as DocType[]).filter((t) => t !== "receipt").map((t) => ({ label: DOC[t].one, href: newHref(t) }));
@@ -36,8 +36,8 @@ export function SiteFooter() {
   const go = "hover:text-white";
   return (
     <footer className="border-t border-edge bg-obsidian"><div className={cx(WRAP, "flex flex-col justify-between gap-6 py-8 text-[13px] text-fog lg:h-[calc(var(--foot)-1px)] lg:py-6")}>
-      <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-6"><div className="max-w-md"><span className="flex items-center gap-2.5 text-sm text-white"><Mark className="size-5" />Billuxe</span><p className="mt-2.5">{STORAGE_NOTE}</p></div>
-        <div className="space-y-2.5"><nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-silver lg:justify-end"><Link className={go} href="/templates">Templates</Link><Link className={go} href="/app/invoices/new">New invoice</Link><Link className={go} href="/app/documents">Saved work</Link><Link className={go} href="/app/settings?tab=backups">Backups</Link></nav><nav aria-label="Other tools" className="flex flex-wrap gap-x-6 gap-y-2 lg:justify-end">{TOOLS.map((t) => <a key={t.k} className={go} href={t.href} target="_blank" rel="noopener">{t.name}</a>)}</nav></div></div>
+      <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-6 lg:flex-nowrap"><div className="max-w-md"><span className="flex items-center gap-2.5 text-sm text-white"><Mark className="size-5" />Billuxe</span><p className="mt-2.5">{STORAGE_NOTE}</p></div>
+        <div className="space-y-2.5"><nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-silver lg:justify-end"><Link className={go} href="/templates">Templates</Link><Link className={go} href="/app/invoices/new">New invoice</Link><Link className={go} href="/app/documents">Saved work</Link><Link className={go} href="/app/settings?tab=backups">Backups</Link></nav><nav aria-label="Other tools" className="flex flex-wrap gap-x-6 gap-y-2 lg:flex-nowrap lg:justify-end lg:gap-x-5 lg:whitespace-nowrap">{TOOLS.map((t) => <a key={t.k} className={cx(go, "inline-flex items-center gap-2")} href={t.href} target="_blank" rel="noopener"><ToolIcon k={t.k} className="size-4" />{t.name}</a>)}</nav></div></div>
       <p className="text-center text-[11px] leading-none text-steel">made by Prajwal</p></div></footer>
   );
 }
